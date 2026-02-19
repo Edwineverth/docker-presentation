@@ -1,0 +1,7 @@
+{
+  "name": "lambda-node-base-image-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs"
+}
+

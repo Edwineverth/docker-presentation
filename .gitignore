@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+.vscode/
+
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+npm-debug.log
+
+# Demo secret file (BuildKit)
+examples/docker/03-buildkit-cache-secrets/.secret_token
