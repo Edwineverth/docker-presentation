@@ -1,3 +1,4 @@
 flask==3.0.3
-psycopg==3.2.1
-
+# En slim images suele faltar `libpq` (Postgres client library).
+# Usamos el extra `binary` para evitar depender de paquetes del OS en el demo.
+psycopg[binary]==3.2.1

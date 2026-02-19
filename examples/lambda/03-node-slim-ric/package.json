@@ -1,0 +1,10 @@
+{
+  "name": "lambda-node-slim-ric-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "dependencies": {
+    "aws-lambda-ric": "^3.3.0"
+  }
+}
+

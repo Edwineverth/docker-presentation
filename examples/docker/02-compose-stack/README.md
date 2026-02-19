@@ -16,13 +16,17 @@ Stack:
 
 ```bash
 docker compose up --build
-curl http://localhost:8080/
-curl http://localhost:8080/db
+curl http://localhost:8082/
+curl http://localhost:8082/db
 ```
+
+## Nota (error `no pq wrapper available`)
+
+Si ves un error como `ImportError: no pq wrapper available`, es porque en imágenes `python:slim` suele faltar `libpq`.
+En este demo se resuelve usando `psycopg[binary]` en `app/requirements.txt`.
 
 ## Limpiar
 
 ```bash
 docker compose down -v
 ```
-

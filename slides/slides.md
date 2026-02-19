@@ -99,9 +99,9 @@ Demo: `examples/lambda/02-node-base-image`
 
 ---
 
-## Ejemplo C: Python slim + awslambdaric
+## Ejemplo C: Node slim + aws-lambda-ric (+ RIE)
 
-Demo: `examples/lambda/03-python-slim-ric`
+Demo: `examples/lambda/03-node-slim-ric`
 - Control total de la base image
 - Útil para “distroless-like”, hardening o toolchains específicas
 

@@ -42,7 +42,8 @@ curl http://localhost:8080/healthz
 ```bash
 cd examples/docker/02-compose-stack
 docker compose up --build
-curl http://localhost:8080/
+curl http://localhost:8082/
+curl http://localhost:8082/db
 ```
 
 ### 3) BuildKit avanzado (cache mounts + secrets en build)
@@ -81,7 +82,7 @@ Python (base AWS):
 cd examples/lambda/01-python-base-image
 docker build -t demo/lambda-py-base:latest .
 docker run --rm -p 9000:8080 demo/lambda-py-base:latest
-curl -sS http://localhost:9000/2015-03-31/functions/function/invocations \
+curl -sS -X POST http://localhost:9000/2015-03-31/functions/function/invocations \
   -H 'Content-Type: application/json' \
   -d '{"who":"Postman/curl"}' | jq .
 ```
@@ -97,13 +98,13 @@ curl -sS http://localhost:9001/2015-03-31/functions/function/invocations \
   -d '{"who":"Postman/curl"}'
 ```
 
-Python (imagen propia + `awslambdaric`):
+Node.js (imagen propia + `aws-lambda-ric` + RIE):
 
 ```bash
-cd examples/lambda/03-python-slim-ric
-docker build -t demo/lambda-py-ric:latest .
-docker run --rm -p 9002:8080 demo/lambda-py-ric:latest
-curl -sS http://localhost:9002/2015-03-31/functions/function/invocations \
+cd examples/lambda/03-node-slim-ric
+docker build -t demo/lambda-node-ric:latest .
+docker run --rm -p 9002:8080 demo/lambda-node-ric:latest
+curl -sS -X POST http://localhost:9002/2015-03-31/functions/function/invocations \
   -H 'Content-Type: application/json' \
   -d '{"who":"Postman/curl"}' | jq .
 ```
