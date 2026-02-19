@@ -1,0 +1,17 @@
+{
+  "name": "buildkit-cache-secrets-demo",
+  "version": "1.0.0",
+  "description": "Objetivo: enseñar 2 features de BuildKit que suben muchísimo la calidad del pipeline de imágenes:",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.13.5"
+  },
+  "private": true
+}

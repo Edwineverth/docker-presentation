@@ -1,6 +1,9 @@
 exports.handler = async (event, context) => {
+  // La firma del handler es (event, context).
+  // `event` es el payload de invocación. `context` contiene metadata del runtime.
   const who = event && typeof event === "object" ? event.who : undefined;
 
+  // Retornar {statusCode, headers, body} sigue la forma común de respuesta tipo "proxy".
   return {
     statusCode: 200,
     headers: { "Content-Type": "application/json" },
@@ -13,4 +16,3 @@ exports.handler = async (event, context) => {
     }),
   };
 };
-

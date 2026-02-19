@@ -15,6 +15,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 COPY package.json package-lock.json ./
+# Cache de npm con BuildKit para acelerar builds iterativos.
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --omit=dev
 
@@ -26,6 +27,7 @@ WORKDIR /var/task
 ADD https://github.com/aws/aws-lambda-runtime-interface-emulator/releases/latest/download/aws-lambda-rie /usr/local/bin/aws-lambda-rie
 RUN chmod +x /usr/local/bin/aws-lambda-rie
 
+# Copia el módulo nativo compilado + dependencias desde la etapa `deps`.
 COPY --from=deps /var/task/node_modules ./node_modules
 COPY index.js ./index.js
 COPY entrypoint.sh /entrypoint.sh

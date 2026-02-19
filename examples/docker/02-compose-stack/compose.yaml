@@ -4,6 +4,7 @@ services:
     depends_on:
       app:
         condition: service_healthy
+    # Publica NGINX en el host para acceder al stack por localhost.
     ports:
       - "8082:80"
     volumes:
@@ -16,10 +17,13 @@ services:
       context: ./app
     env_file:
       - ./app/.env
+    # Espera a que Postgres esté listo antes de iniciar la app.
     depends_on:
       db:
         condition: service_healthy
     healthcheck:
+      # La imagen `python:slim` no trae wget/curl por defecto.
+      # Usamos un one-liner en Python para validar el health endpoint local.
       test:
         [
           "CMD",
@@ -41,11 +45,13 @@ services:
       POSTGRES_USER: demo
       POSTGRES_PASSWORD: demo
     healthcheck:
+      # `pg_isready` es el readiness probe estándar para Postgres.
       test: ["CMD-SHELL", "pg_isready -U demo -d demo"]
       interval: 5s
       timeout: 3s
       retries: 20
     volumes:
+      # Persiste la data del DB entre reinicios (se borra con `docker compose down -v`).
       - pgdata:/var/lib/postgresql/data
     networks:
       - backend

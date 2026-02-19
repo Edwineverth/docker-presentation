@@ -11,3 +11,6 @@ npm-debug.log
 
 # Demo secret file (BuildKit)
 examples/docker/03-buildkit-cache-secrets/.secret_token
+
+# Lambda ZIP artifact
+examples/lambda/04-node-zip-localstack/function.zip

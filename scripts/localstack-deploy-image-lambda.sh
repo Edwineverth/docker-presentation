@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Despliega una Lambda (container image) en LocalStack:
+# - build de la imagen local
+# - creación de repo ECR en LocalStack
+# - tag/push hacia ECR LocalStack
+# - create (o update) de la Lambda apuntando a esa ImageUri
 if [[ $# -lt 3 ]]; then
   echo "usage: $0 <function_name> <lambda_dir> <local_image_tag>"
   echo "example: $0 demo-lambda-py-base examples/lambda/01-python-base-image demo/lambda-py-base:latest"
@@ -68,4 +73,3 @@ if [[ $create_rc -ne 0 ]]; then
 fi
 
 echo "done: ${function_name}"
-

@@ -29,6 +29,5 @@ docker run --rm demo/buildkit-advanced:latest
 
 ## Qué observar
 
-- El build usa cache para pip (`/root/.cache/pip`) y acelera iteraciones.
+- El build usa cache para npm (`/root/.npm`) y acelera iteraciones.
 - El secreto se lee durante el build pero **no queda** dentro de la imagen final.
-

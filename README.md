@@ -113,6 +113,8 @@ curl -sS -X POST http://localhost:9002/2015-03-31/functions/function/invocations
 
 > Nota: el soporte de **Lambda container images** en LocalStack puede depender de tu versión/licencia.
 > Si algo falla, igual puedes validar la lógica con el modo A (local) de arriba.
+>
+> Si tu LocalStack no incluye **ECR**, usa el ejemplo ZIP (Lambda 04) más abajo.
 
 1) Levanta LocalStack:
 
@@ -138,6 +140,14 @@ O por HTTP directo (útil en Postman):
 curl -sS -X POST "http://localhost:4566/2015-03-31/functions/demo-lambda-py-base/invocations" \
   -H "Content-Type: application/json" \
   -d '{"who":"Postman"}'
+```
+
+## LocalStack (sin ECR): Lambda en ZIP (ejemplo 04)
+
+```bash
+docker compose -f infra/localstack/docker-compose.localstack.yml up -d
+./scripts/localstack-deploy-zip-lambda.sh demo-lambda-node-zip examples/lambda/04-node-zip-localstack index.handler
+./scripts/localstack-invoke.sh demo-lambda-node-zip '{"who":"LocalStack"}'
 ```
 
 ## Postman (rápido)

@@ -19,9 +19,12 @@
 - AWS base images for Lambda: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-images.html
 - Runtime Interface Client (RIC) (overview): https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html
 
+## AWS Lambda + ZIP (clásico)
+
+- Create a Lambda function (ZIP): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html
+
 ## LocalStack
 
 - LocalStack docs: https://docs.localstack.cloud/
 - Lambda on LocalStack: https://docs.localstack.cloud/user-guide/aws/lambda/
 - ECR on LocalStack: https://docs.localstack.cloud/user-guide/aws/ecr/
-

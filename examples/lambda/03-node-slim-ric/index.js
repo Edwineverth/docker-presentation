@@ -1,4 +1,7 @@
 exports.handler = async (event, context) => {
+  // Este handler es ejecutado por el Runtime Interface Client (RIC).
+  // En local, las requests entran por el Runtime Interface Emulator (RIE),
+  // y RIE se las pasa al RIC, que finalmente llama a este handler.
   const who = event && typeof event === "object" ? event.who : undefined;
 
   return {
@@ -13,4 +16,3 @@ exports.handler = async (event, context) => {
     }),
   };
 };
-
